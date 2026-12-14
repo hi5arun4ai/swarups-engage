@@ -1,0 +1,9 @@
+packages:
+  - apps/*
+  - packages/*
+  - edge/*
+onlyBuiltDependencies:
+  - esbuild
+  - sharp
+  - unrs-resolver
+  - workerd
