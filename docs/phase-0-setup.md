@@ -93,7 +93,7 @@ Generate secrets with `openssl rand -hex 32` (Git Bash has `openssl`).
 Assumes Ubuntu or Debian with Docker and the Compose plugin already installed.
 
 1. **External drive for backups.** Plug it in, find it with `lsblk`, and mount it permanently at `/mnt/backup` (add it to `/etc/fstab` by UUID). Then `sudo mkdir -p /mnt/backup/engage && sudo chown $USER /mnt/backup/engage`.
-2. **Get the code:** `git clone https://github.com/<owner>/swarups-engage.git ~/swarups-engage && cd ~/swarups-engage/infra`
+2. **Get the code:** `git clone https://github.com/hi5arun4ai/swarups-engage.git ~/swarups-engage && cd ~/swarups-engage/infra`
 3. **Secrets:** `cp .env.example .env`, then fill every empty value. Use `openssl rand -hex 32` for each password and key. `EDGE_SIGNING_SECRET` must match the Worker secret.
    Keep a copy of this file in your password manager: without `N8N_ENCRYPTION_KEY` n8n credentials can't be restored.
 4. **Allow the server to pull images.** On GitHub: Settings > Developer settings > Personal access tokens (classic) > scope `read:packages` only. Then on the server:

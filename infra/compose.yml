@@ -38,7 +38,7 @@ services:
 
   # Applies database migrations, then exits. web and worker wait for it.
   migrate:
-    image: ${IMAGE_PREFIX:-ghcr.io/hi5arun/swarups-engage}-worker:${IMAGE_TAG:-main}
+    image: ${IMAGE_PREFIX:-ghcr.io/hi5arun4ai/swarups-engage}-worker:${IMAGE_TAG:-main}
     build: { context: .., dockerfile: infra/docker/Dockerfile, target: worker }
     command: ["node", "dist/migrate.js"]
     environment:
@@ -49,7 +49,7 @@ services:
 
   web:
     <<: *restart
-    image: ${IMAGE_PREFIX:-ghcr.io/hi5arun/swarups-engage}-web:${IMAGE_TAG:-main}
+    image: ${IMAGE_PREFIX:-ghcr.io/hi5arun4ai/swarups-engage}-web:${IMAGE_TAG:-main}
     build: { context: .., dockerfile: infra/docker/Dockerfile, target: web }
     environment: &appenv
       DATABASE_URL: postgres://engage_app:${ENGAGE_APP_PASSWORD}@postgres:5432/engage
@@ -62,7 +62,7 @@ services:
 
   worker:
     <<: *restart
-    image: ${IMAGE_PREFIX:-ghcr.io/hi5arun/swarups-engage}-worker:${IMAGE_TAG:-main}
+    image: ${IMAGE_PREFIX:-ghcr.io/hi5arun4ai/swarups-engage}-worker:${IMAGE_TAG:-main}
     build: { context: .., dockerfile: infra/docker/Dockerfile, target: worker }
     environment: *appenv
     depends_on:
