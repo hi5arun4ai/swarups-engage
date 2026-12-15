@@ -9,7 +9,7 @@ One branded dashboard where a business runs all its customer messaging (WhatsApp
 ## How a message gets in
 
 ```
-Vendor ──webhook──> Cloudflare Worker (hooks.swarupsnxt.com)
+Vendor ──webhook──> Cloudflare Worker (hooks.hi5arun.com)
                      │ stores in D1, answers the vendor at once
                      │ forwards with HMAC signature + Access service token
                      ▼
