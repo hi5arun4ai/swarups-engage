@@ -48,12 +48,14 @@ You need the Cloudflare account that holds `hi5arun.com`.
 2. On the install screen, copy only the **token** (the long string after `--token`). It goes into `infra/.env` on the server as `CLOUDFLARE_TUNNEL_TOKEN`. Don't run their install command; Docker runs cloudflared for us.
 3. Add **Public hostnames** for the tunnel:
 
-   | Subdomain | Service |
+   Enter the service as a full URL; Cloudflare's current form rejects a bare `web:3000`.
+
+   | Subdomain | Service URL |
    | --- | --- |
-   | `app` | `HTTP` `web:3000` |
-   | `ingest` | `HTTP` `web:3000` |
-   | `n8n` | `HTTP` `n8n:5678` |
-   | `status` | `HTTP` `uptime-kuma:3001` |
+   | `app` | `http://web:3000` |
+   | `ingest` | `http://web:3000` |
+   | `n8n` | `http://n8n:5678` |
+   | `status` | `http://uptime-kuma:3001` |
 
 ### B2. Access (login wall)
 
