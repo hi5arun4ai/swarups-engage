@@ -2,8 +2,9 @@ name = "engage-webhook-inbox"
 main = "src/index.ts"
 compatibility_date = "2026-12-01"
 
-# Vendors call https://hooks.swarupsnxt.com/hooks/<channel>/<connectionId>
-routes = [{ pattern = "hooks.swarupsnxt.com", custom_domain = true }]
+# Temporary domain; switch to swarupsnxt.com later.
+# Vendors call https://hooks.hi5arun.com/hooks/<channel>/<connectionId>
+routes = [{ pattern = "hooks.hi5arun.com", custom_domain = true }]
 
 [[d1_databases]]
 binding = "DB"
@@ -16,10 +17,10 @@ crons = ["* * * * *"]
 
 [vars]
 # The core app's ingest hostname, reached through Cloudflare Tunnel and guarded by an Access service token.
-ORIGIN_URL = "https://ingest.swarupsnxt.com"
+ORIGIN_URL = "https://ingest.hi5arun.com"
 
 # Secrets (set with `wrangler secret put <NAME>`):
 #   EDGE_SIGNING_SECRET  shared HMAC secret, same value as EDGE_SIGNING_SECRET in the core's .env
 #   META_VERIFY_TOKEN    the verify token you type into Meta's webhook settings
-#   ACCESS_CLIENT_ID     Cloudflare Access service token id for ingest.swarupsnxt.com
+#   ACCESS_CLIENT_ID     Cloudflare Access service token id for ingest.hi5arun.com
 #   ACCESS_CLIENT_SECRET Cloudflare Access service token secret
