@@ -77,7 +77,7 @@ npx wrangler secret put EDGE_SIGNING_SECRET     # paste the same value as in inf
 npx wrangler secret put META_VERIFY_TOKEN       # any long random string; you'll type it into Meta later
 npx wrangler secret put ACCESS_CLIENT_ID        # from B2 step 2
 npx wrangler secret put ACCESS_CLIENT_SECRET    # from B2 step 2
-pnpm deploy
+pnpm run deploy                                  # plain `pnpm deploy` is a different pnpm command
 ```
 
 Generate secrets with `openssl rand -hex 32` (Git Bash has `openssl`).
