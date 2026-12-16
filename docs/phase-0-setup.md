@@ -70,13 +70,13 @@ From the laptop, in the repo:
 
 ```bash
 cd edge/webhook-inbox
-npx wrangler login
-npx wrangler d1 create engage-webhook-inbox     # copy the database_id it prints into wrangler.toml
+pnpm exec wrangler login
+pnpm exec wrangler d1 create engage-webhook-inbox     # copy the database_id it prints into wrangler.toml
 pnpm db:init                                    # creates the events table in D1
-npx wrangler secret put EDGE_SIGNING_SECRET     # paste the same value as in infra/.env on the server
-npx wrangler secret put META_VERIFY_TOKEN       # any long random string; you'll type it into Meta later
-npx wrangler secret put ACCESS_CLIENT_ID        # from B2 step 2
-npx wrangler secret put ACCESS_CLIENT_SECRET    # from B2 step 2
+pnpm exec wrangler secret put EDGE_SIGNING_SECRET     # paste the same value as in infra/.env on the server
+pnpm exec wrangler secret put META_VERIFY_TOKEN       # any long random string; you'll type it into Meta later
+pnpm exec wrangler secret put ACCESS_CLIENT_ID        # from B2 step 2
+pnpm exec wrangler secret put ACCESS_CLIENT_SECRET    # from B2 step 2
 pnpm run deploy                                  # plain `pnpm deploy` is a different pnpm command
 ```
 
